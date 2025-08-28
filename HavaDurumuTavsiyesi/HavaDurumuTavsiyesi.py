@@ -3,15 +3,14 @@ import os
 from dotenv import load_dotenv
 
 def hava_durumu_tavsiyesi():
-    # .env dosyasındaki değişkenleri yükler
+   
     load_dotenv()
-    # API anahtarını .env dosyasından okur
+   
     API_KEY = os.getenv("API_KEY")
 
-    # API anahtarının bulunup bulunmadığını kontrol eder
-    if not API_KEY:
+     if not API_KEY:
         print("Hata: API anahtarı .env dosyasında bulunamadı. Lütfen kontrol edin.")
-        return  # Anahtar yoksa programı durdurur
+        return  
 
     BASE_URL = "http://api.openweathermap.org/data/2.5/weather"
 
@@ -59,6 +58,5 @@ def hava_durumu_tavsiyesi():
         print("Şehir bulunamadı veya bir hata oluştu. Lütfen tekrar deneyin.")
         print(f"Hata Kodu: {response.status_code}")
 
-# Bu komut, yukarıdaki fonksiyonun çalışmasını sağlar
 if __name__ == "__main__":
     hava_durumu_tavsiyesi()
